@@ -1,6 +1,6 @@
 ---
-id: catatan-baru
-vaultId: Fismat
+id: Diagonalisasi
+vaultId: fismat
 folderPath: fismat
 title: Diagonalisasi 2 Matriks Secara Serentak
 tags: [fismat, diagonalisasi]
