@@ -7,6 +7,7 @@
     "description": "Kumpulan catatan interaktif berformat Markdown, LaTeX, gambar lokal, dan komputasi Python (Pyodide WASM).",
     "gradient": "from-slate-700 via-slate-900 to-slate-950"
   }
+  ,
   {
   "id": "fismat",
   "title": "Fisika Matematika",
