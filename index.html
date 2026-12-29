@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheoryWiki Vaults - Knowledge Base </title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Marked.js for Markdown parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- KaTeX CSS and JS for LaTeX rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+
+  <!-- Highlight.js for Syntax Highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/julia.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/latex.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            vaultDark: '#faf8f3',
+            vaultCard: '#111827',
+            vaultBorder: '#1f293d',
+            goldAccent: '#b8321f',
+            white: '#1b1a17',
+            slate: {50:'#1b1a17',100:'#262420',200:'#35322d',300:'#4a463f',400:'#6b665d',500:'#8a847a',600:'#b9b3a8',700:'#d6d1c5',800:'#e6e1d6',900:'#f3f0e8',950:'#faf8f3'},
+            amber: {200:'#e8b4a8',300:'#d27f6c',400:'#b8321f',500:'#b8321f',600:'#9c2a19',700:'#7f2214'},
+            emerald: {300:'#3fae8a',400:'#0f7a55',500:'#0f7a55',800:'#bfe3d3',900:'#d4eee3',950:'#e6f6ef'},
+            red: {300:'#d1584c',400:'#b42318',500:'#b42318',800:'#f3c9c2',900:'#f8dcd7',950:'#fbeae7'},
+            sky: {400:'#0369a1'}, yellow: {500:'#a16207'}, blue: {400:'#1d4ed8',500:'#1d4ed8'},
+          }
+        }
+      }
+    }
+  </script>
+  <!-- CSS eksternal -->
+  <link rel="stylesheet" href="style/style.css">
+  <style>
+    :root{--ink:#1b1a17;--paper:#faf8f3;--rule:#e3ded2;--accent:#b8321f;--link:#1d4ed8}
+    html{scroll-behavior:smooth}
+    body{background:var(--paper)!important;color:var(--ink)!important;text-rendering:optimizeLegibility}
+    ::selection{background:#f2d4cc}
+    *{scrollbar-width:thin;scrollbar-color:#d6d1c5 transparent}
+    /* meratakan: tanpa gradient, glow, blur, pulse */
+    .backdrop-blur,.backdrop-blur-sm{backdrop-filter:none!important}
+    .animate-pulse{animation:none!important}
+    .shadow-md,.shadow-lg{box-shadow:none!important}
+    .rounded-lg,.rounded-xl,.rounded-2xl{border-radius:4px!important}
+    #workbench-drawer{box-shadow:0 18px 50px rgba(27,26,23,.18)!important}
+    [class*="bg-indigo"][class*="text-white"]{color:#fff!important}
+    header{background:var(--paper)!important;border-color:var(--ink)!important;border-bottom-width:1px}
+    #wiki-sidebar{background:#f6f3ec!important;border-color:var(--rule)!important}
+    .tab-content{animation:rise .4s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .poster-card,.poster-card:hover{background:none;box-shadow:none;transform:none}
+    .mp-add{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .95rem;border:1px solid var(--ink);border-radius:3px;font-size:.78rem;font-weight:600;color:var(--ink);transition:all .15s}
+    .mp-add:hover{background:var(--ink);color:var(--paper)}
+    #reader-title{font-size:clamp(2.1rem,4.5vw,3.3rem);line-height:1.06;font-weight:600;letter-spacing:-.022em}
+    #reader-markdown>h1:first-child{display:none}
+    /* artikel */
+    .wiki-content,.wiki-content p,.wiki-content li{font-family:'Newsreader',Georgia,serif}
+    .wiki-content p,.wiki-content li,.wiki-content ul,.wiki-content ol{font-size:1.2rem;line-height:1.72;color:#2b2926}
+    .wiki-content h1{font-family:'Newsreader',serif;font-size:2.6rem;font-weight:600;letter-spacing:-.02em;line-height:1.1;border:0;color:var(--ink)}
+    .wiki-content h2{font-family:'Newsreader',serif;font-size:1.85rem;font-weight:600;margin-top:2.6rem;border:0;letter-spacing:-.012em;color:var(--ink)}
+    .wiki-content h3{font-family:'Newsreader',serif;font-size:1.35rem;font-weight:600;color:var(--ink)}
+    .wiki-content a{color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+    .wiki-content strong{color:var(--ink);font-weight:600}
+    .wiki-content blockquote{font-size:1.45rem;line-height:1.45;font-style:italic;color:var(--ink);background:none;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0;padding:1.1rem 0;margin:2rem 0}
+    .wiki-content img{margin:1.6rem auto}
+    .wiki-content code:not(pre code){background:#efebe1;color:#7a2a1c;border-radius:3px}
+    .wiki-content pre{background:#fff;border:1px solid var(--rule);border-left:3px solid var(--ink);border-radius:3px;box-shadow:0 1px 2px rgba(27,26,23,.05)}
+    .hljs{background:transparent!important}
+    .wiki-content table{border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0}
+    .wiki-content th{background:none;color:var(--ink);border-bottom:1px solid var(--ink);font-family:Inter,sans-serif}
+    .wiki-content td{color:#2b2926;border-bottom:1px solid var(--rule);font-family:Inter,sans-serif}
+    .wiki-content tr:nth-child(even){background:none}
+    .wiki-content .katex-display{margin:1.6rem 0;overflow-x:auto;overflow-y:hidden}
+    /* grafik interaktif: gaya "cell" Pluto */
+    .mp-fig{margin:1.8rem 0;background:#fff;border:1px solid var(--rule);border-radius:4px;box-shadow:0 1px 2px rgba(27,26,23,.05);overflow:hidden;font-family:Inter,sans-serif}
+    .mp-bar{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:.55rem .9rem;border-bottom:1px solid var(--rule)}
+    .mp-bar:empty{display:none}
+    .mp-canvas{display:block;width:100%;height:300px;cursor:grab;touch-action:pan-y}
+    .mp-canvas.grab{cursor:grabbing}
+    .mp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.45rem .9rem;border-top:1px solid var(--rule);font-size:.72rem;color:#8a847a;background:#fbfaf6}
+    .mp-legend{display:flex;gap:.9rem}
+    .mp-legend span{display:inline-flex;align-items:center;gap:.4rem;color:#4a463f;font-family:'Fira Code',monospace}
+    .mp-legend em{width:14px;height:3px;border-radius:2px}
+    .mp-coord{margin-left:auto;font-family:'Fira Code',monospace}
+    .mp-btns button{background:#fff;border:1px solid #d6d1c5;color:#4a463f;border-radius:3px;padding:1px 9px;margin-left:4px;cursor:pointer}
+    .mp-btns button:hover{border-color:var(--ink);color:var(--ink)}
+    .mp-scrub{color:var(--link);cursor:ew-resize;border-bottom:2px dotted var(--link);background:rgba(29,78,216,.07);padding:0 .12em;touch-action:none;user-select:none;transition:background .15s}
+    .mp-scrub:hover{background:rgba(29,78,216,.18)}
+    .mp-chip-s{font-family:'Newsreader',serif;font-style:italic;font-size:1.15rem}
+    #mp-tip{position:fixed;transform:translate(-50%,-100%);background:var(--ink);color:var(--paper);font:500 12px 'Fira Code',monospace;padding:4px 9px;border-radius:3px;pointer-events:none;z-index:100;display:none;white-space:nowrap}
+    #mp-tip i{font:italic 14px 'Newsreader',serif}
+
+    /* slide rumus: blok ```steps (klik kiri/kanan untuk mundur/maju) */
+    .st-fig{margin:1.8rem 0;background:#fff;border:1px solid var(--rule);border-radius:4px;box-shadow:0 1px 2px rgba(27,26,23,.05);overflow:hidden;font-family:Inter,sans-serif;outline:none}
+    .st-fig:focus-visible{border-color:var(--link)}
+    .st-title{padding:.65rem .95rem 0;font-weight:600;font-size:.9rem;color:var(--ink)}
+    .st-stage{position:relative;margin:.65rem .95rem;border:1px solid var(--rule);border-radius:8px;background:#f5f3ee;padding:1.3rem .8rem 1.1rem;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:var(--ink)}
+    .st-ghost{min-height:3.4rem;width:100%;display:flex;align-items:center;justify-content:center;opacity:.34;pointer-events:none}
+    .st-ghost .st-eq{font-size:clamp(.85rem,2.5vw,1.3rem);padding:.2rem 1rem}
+    .st-main{display:grid;place-items:center;width:100%;min-height:8rem;pointer-events:none}
+    .st-layer{grid-area:1/1;pointer-events:none}
+    .st-eq{position:relative;isolation:isolate;padding:.9rem 1.8rem;font-size:clamp(1.05rem,3.4vw,1.75rem);white-space:nowrap}
+    .st-box{position:absolute;inset:0;z-index:-1;border:2px solid #e8a03c;border-radius:14px;background:#fff;box-shadow:0 12px 26px -12px rgba(27,26,23,.4)}
+    .st-cap{min-height:1.4rem;font-size:.82rem;color:#7d786e;text-align:center;pointer-events:none}
+    .st-arrow{position:absolute;top:50%;transform:translateY(-50%);font-size:1.8rem;line-height:1;color:var(--ink);opacity:0;transition:opacity .15s;pointer-events:none;padding:0 .7rem}
+    .st-arrow.l{left:.2rem}.st-arrow.r{right:.2rem}
+    .st-fig[data-side=l] .st-stage{cursor:w-resize}.st-fig[data-side=r] .st-stage{cursor:e-resize}
+    .st-fig[data-side=l]:not([data-first]) .st-arrow.l{opacity:.35}
+    .st-fig[data-side=r]:not([data-last]) .st-arrow.r{opacity:.35}
+    .st-fig[data-side=l][data-first] .st-stage,.st-fig[data-side=r][data-last] .st-stage{cursor:default}
+    .st-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding:.45rem .95rem;border-top:1px solid var(--rule);font-size:.72rem;color:#8a847a;background:#fbfaf6}
+    .st-count{font-family:'Fira Code',monospace;color:#4a463f}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    /* ---- layout responsif: gutter, sidebar off-canvas di HP ---- */
+    #wiki-sidebar.collapsed{display:none}
+    @media (max-width:1023px){
+      #wiki-sidebar,#wiki-sidebar.collapsed{display:flex;position:fixed;top:0;bottom:0;left:0;z-index:50;width:min(19rem,86vw);margin:0;border-radius:0!important;border-width:0 1px 0 0;transform:translateX(-105%);transition:transform .25s ease}
+      #wiki-sidebar.open{transform:none;box-shadow:0 18px 50px rgba(27,26,23,.25)}
+    }
+    #sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(27,26,23,.35);z-index:40}
+    #sidebar-backdrop.show{display:block}
+    @media (min-width:1024px){#sidebar-backdrop{display:none!important}}
+    #toc-details>summary{list-style:none;cursor:pointer}
+    #toc-details>summary::-webkit-details-marker{display:none}
+    #toc-details[open]>summary .toc-chev{transform:rotate(180deg)}
+  </style>
+  <link rel="stylesheet" href="style/features.css">
+  <link rel="stylesheet" href="style/flow.css">
+  <link rel="stylesheet" href="style/glossary.css">
+</head>
+
+<body class="h-full bg-vaultDark text-slate-100 font-sans antialiased flex flex-col">
+  <div id="read-progress-bar" aria-hidden="true"></div>
+
+  <header class="bg-slate-900/90 backdrop-blur border-b border-slate-800 sticky top-0 z-30">
+    <div class="page-shell">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo & Sidebar Toggle -->
+        <div class="flex items-center space-x-2 sm:space-x-3">
+          <button id="sidebar-toggle-btn" onclick="toggleSidebar()" class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition" title="Toggle Navigation">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+
+          <div class="flex items-center space-x-2.5 cursor-pointer" onclick="showVaultsGrid()">
+            <div>
+              <span class="text-xl sm:text-2xl font-semibold tracking-tight font-display text-slate-100">TheoryWiki</span>
+              <span class="hidden sm:inline text-[10px] ml-1 px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 font-mono font-medium border border-amber-500/20">Science</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Search Input -->
+        <div class="hidden md:flex flex-1 max-w-md mx-6 relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+          </div>
+          <input type="text" id="wiki-search-input" onkeyup="handleSearch()" placeholder="Cari judul, tag (#kuantum), formula, atau path folder..." class="w-full pl-9 pr-4 py-1.5 text-xs bg-slate-800/80 border border-slate-700/80 rounded-lg focus:outline-none focus:border-amber-500 text-slate-200 placeholder-slate-500 transition">
+        </div>
+
+        <!-- Control Buttons -->
+        <div class="flex items-center space-x-1.5 sm:space-x-2.5">
+          <button id="view-settings-btn" type="button" onclick="toggleViewSettings()" class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition" title="Tampilan: lebar, margin, ukuran teks">
+            <i class="fa-solid fa-sliders text-base"></i>
+          </button>
+
+          <button onclick="toggleWorkbenchDrawer()" class="px-2.5 py-1.5 text-xs font-semibold text-emerald-400 bg-emerald-950/40 hover:bg-emerald-900/60 border border-emerald-800/60 rounded-lg transition flex items-center space-x-1.5">
+            <i class="fa-brands fa-python text-sm"></i>
+            <span class="hidden sm:inline">Pyodide WASM</span>
+          </button>
+
+          <button onclick="showVaultsGrid()" class="hidden sm:block p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition" title="Grid Vaults">
+            <i class="fa-solid fa-table-cells-large text-amber-500"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+  <div class="page-shell flex-1 min-h-0 flex overflow-hidden py-4 lg:py-6 lg:gap-6">
+    
+    <!-- SIDEBAR -->
+    <aside id="wiki-sidebar" class="w-64 bg-slate-900/90 border border-slate-800 rounded-xl flex-shrink-0 flex flex-col justify-between z-20 overflow-hidden">
+      <div class="p-4 overflow-y-auto flex-1 space-y-5">
+        <div class="flex items-center justify-between lg:hidden">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Navigasi</span>
+          <button onclick="toggleSidebar()" class="p-1.5 text-slate-400 hover:text-white" title="Tutup"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        
+        <!-- Vault Selector -->
+        <div>
+          <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 px-1">
+            <span>Aktif Vault</span>
+            <span class="text-[10px] font-mono bg-amber-500/10 text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/20" id="sidebar-current-vault-tag">Kuantum</span>
+          </div>
+          <select id="sidebar-vault-select" onchange="switchVault(this.value)" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-amber-500 font-medium">
+          </select>
+        </div>
+
+        <!-- Tag Filter Chips -->
+        <div id="sidebar-tag-wrap">
+          <button type="button" id="tagfilter-toggle" onclick="toggleTagFilter()" aria-expanded="true" title="Sembunyikan / tampilkan filter tag" class="w-full flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 hover:text-slate-300 mb-1.5 px-1 text-left">
+            <span>Filter Tag Topik <span id="tagfilter-count" class="font-mono normal-case tracking-normal text-slate-600"></span></span>
+            <span class="flex items-center gap-1.5 min-w-0"><span id="tagfilter-active" class="hidden truncate max-w-[7rem] normal-case tracking-normal font-mono text-amber-400"></span><i class="fa-solid fa-chevron-down tag-chev text-[9px]"></i></span>
+          </button>
+          <div class="tag-body">
+            <input id="tagfilter-search" type="search" placeholder="cari tag…" oninput="renderSidebarTagChips()" class="w-full mb-1.5 px-2 py-1 text-[11px] bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500 font-mono">
+            <div id="sidebar-tag-chips" class="flex flex-wrap gap-1 max-h-32 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Hierarchical Folder Tree -->
+        <div>
+          <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 px-1">
+            <span>Struktur Folder</span>
+          </div>
+          <nav id="folder-tree-nav" class="space-y-1 font-mono text-xsNav"></nav>
+        </div>
+
+
+      </div>
+
+      <div class="px-4 py-3 bg-slate-950/60 border-t border-slate-800 text-xs">
+        <div class="flex items-center justify-between text-slate-400">
+          <span class="font-mono text-[11px]"><i class="fa-solid fa-book-open text-amber-500 mr-1.5"></i>Static Wiki · GitHub Pages</span>
+          <span id="static-status-dot" class="w-2 h-2 rounded-full bg-slate-500 inline-block" title="Status data statis"></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0 bg-vaultDark overflow-y-auto">
+
+      <!-- VIEW 1: VAULTS GALLERY GRID -->
+      <section id="view-vaults-grid" class="tab-content p-2 sm:p-4 lg:p-8 max-w-7xl w-full mx-auto">
+        <div class="max-w-3xl mb-14 pt-6">
+          <span class="text-xs font-semibold text-amber-400 tracking-[0.2em] uppercase inline-block mb-4">
+            Wiki Physics & Mathematics Knowledge Base
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold font-display text-white tracking-tight mb-4 leading-tight">
+            Sains & Matematika <span class="text-amber-400 italic">Secara Mendalam</span>
+          </h1>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Eksplorasi brankas pengetahuan interaktif berformat Markdown & LaTeX.
+          </p>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 mt-8" id="vault-filter-tags"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14" id="vaults-card-grid"></div>
+      </section>
+
+      <!-- VIEW 2: ARTICLE READER -->
+      <section id="view-reader" class="tab-content hidden reader-shell">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-800 gap-4">
+          <div>
+            <div class="flex items-center space-x-2 mb-2 flex-wrap gap-y-1">
+              <span id="reader-vault-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                Vault: Kuantum
+              </span>
+              <span id="reader-path-breadcrumb" class="text-xs text-slate-400 font-mono bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
+                docs/kuantum/persamaan-schrodinger.md
+              </span>
+              <span id="reader-read-time" class="hidden text-xs font-mono text-slate-400"></span>
+            </div>
+            <h1 id="reader-title" class="text-3xl sm:text-4xl font-extrabold font-display text-white tracking-tight">Loading Article...</h1>
+            <div id="reader-tags-container" class="flex flex-wrap gap-1.5 mt-2"></div>
+          </div>
+        </div>
+
+        <div class="reader-grid">
+          <div class="min-w-0">
+            <article id="reader-markdown" class="wiki-content"></article>
+
+            <section id="reader-backlinks" class="hidden mt-10 pt-5 border-t border-slate-800/80" aria-label="Dirujuk oleh"></section>
+            <nav id="reader-prev-next" class="hidden mt-8 pt-6 border-t border-slate-800/80" aria-label="Navigasi artikel"></nav>
+
+            <div class="mt-12 pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+              <div>
+                <span>Terakhir diperbarui </span>
+                <code id="reader-updated-at" class="font-mono text-amber-400">-</code>
+              </div>
+              <div class="font-mono">Format: GFM + KaTeX + Pyodide WASM</div>
+            </div>
+          </div>
+
+          <!-- Daftar isi: di atas artikel pada layar kecil (bisa dilipat), kolom kanan sticky pada layar besar -->
+          <aside class="order-first lg:order-none min-w-0">
+            <details id="toc-details" class="bg-slate-900/80 rounded-xl border border-slate-800 lg:sticky lg:top-2">
+              <summary class="p-4 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+                <span>Daftar Isi <span id="toc-count" class="font-mono text-slate-500 normal-case tracking-normal"></span></span>
+                <i class="fa-solid fa-chevron-down toc-chev text-slate-500 lg:hidden transition-transform"></i>
+                <i class="fa-solid fa-list-ul text-slate-500 hidden lg:inline"></i>
+              </summary>
+              <ul id="reader-toc" class="px-4 pb-4 space-y-1.5 text-xs text-slate-400 max-h-64 lg:max-h-[calc(100vh-11rem)] overflow-y-auto"></ul>
+            </details>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- PANEL TAMPILAN -->
+  <div id="view-settings-panel" class="hidden">
+    <h4><i class="fa-solid fa-sliders mr-1"></i> Tampilan</h4>
+    <div class="vs-row"><label for="vs-width">Lebar konten <span id="vs-width-val"></span></label>
+      <input type="range" id="vs-width" min="720" max="2200" step="20"></div>
+    <div class="vs-row"><label for="vs-pad">Margin samping <span id="vs-pad-val"></span></label>
+      <input type="range" id="vs-pad" min="0" max="120" step="4"></div>
+    <div class="vs-row"><label for="vs-font">Ukuran teks <span id="vs-font-val"></span></label>
+      <input type="range" id="vs-font" min="80" max="140" step="5"></div>
+    <div class="vs-row"><label for="vs-sympy">Ukuran Output SymPy <span id="vs-sympy-val">100%</span></label>
+      <input type="range" id="vs-sympy" min="70" max="150" step="5" value="100"></div>
+    <label class="vs-check"><input type="checkbox" id="vs-hidecode"> Sembunyikan semua kode</label>
+    <label class="vs-check" style="margin-top:.4rem"><input type="checkbox" id="vs-glossary"> Sorot istilah glosarium</label>
+    <button type="button" id="vs-reset" class="vs-reset">Reset</button>
+    <p class="vs-hint">Geser lebar konten ke ujung kanan untuk lebar penuh. Pengaturan tersimpan di browser ini.</p>
+  </div>
+
+  <div id="workbench-drawer" class="fixed inset-y-0 right-0 w-full max-w-xl bg-slate-900 border-l border-slate-800 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <i class="fa-brands fa-python text-amber-500 text-lg"></i>
+        <h3 class="font-bold font-display text-white text-sm">Pyodide WASM Scientific Workbench</h3>
+      </div>
+      <button onclick="toggleWorkbenchDrawer()" class="text-slate-400 hover:text-white p-1">
+        <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+    </div>
+
+    <div class="p-4 flex-1 flex flex-col space-y-3 overflow-y-auto">
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Editor Kode Python (NumPy, SciPy, Matplotlib)</label>
+        <textarea id="workbench-editor" class="w-full h-44 p-3 font-mono text-xs bg-slate-950 border border-slate-800 rounded-lg text-slate-200 focus:border-amber-500 resize-none" placeholder="import numpy as np&#10;import matplotlib.pyplot as plt&#10;&#10;x = np.linspace(0, 10, 100)&#10;plt.plot(x, np.sin(x))&#10;plt.title('Sin Wave')&#10;plt.show()"></textarea>
+      </div>
+
+      <div class="flex justify-between items-center">
+        <span class="text-[10px] text-slate-500 font-mono">Backend: WASM Pyodide (Agg Backend)</span>
+        <button onclick="runWorkbenchCode()" class="px-4 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-lg text-xs transition flex items-center space-x-1.5">
+          <i class="fa-solid fa-play text-xs"></i>
+          <span>Jalankan Python</span>
+        </button>
+      </div>
+
+      <div class="flex-1 flex flex-col min-h-[200px]">
+        <label class="block text-xs text-slate-400 mb-1">Konsol / Plot Output</label>
+        <div id="workbench-output" class="flex-1 p-3 bg-slate-950 border border-slate-800 rounded-lg font-mono text-xs text-emerald-400 overflow-y-auto whitespace-pre-wrap">
+          [Info] Klik 'Jalankan Python' untuk mengeksekusi kode...
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="script/extras.js"></script>
+<script src="script/random.js"></script>
+<script src="script/flow-engine.js"></script>
+<script src="script/glossary.js"></script>
+<script src="script/script.js"></script>
+</body>
+</html>
