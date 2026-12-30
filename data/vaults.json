@@ -6,13 +6,19 @@
     "posterUrl": "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80",
     "description": "Kumpulan catatan interaktif berformat Markdown, LaTeX, gambar lokal, dan komputasi Python (Pyodide WASM).",
     "gradient": "from-slate-700 via-slate-900 to-slate-950"
-  }
-  ,
+  },
   {
-  "id": "fismat",
-  "title": "Fisika Matematika",
-  "tag": "Fismat",
-  "posterUrl": "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80",
-  "description": "Catatan aljabar linear, matriks, dan fisika matematika."
-}
+    "id": "fismat",
+    "title": "Fisika Matematika",
+    "tag": "Fismat",
+    "posterUrl": "https://images.unsplash.com/photo-1708011271935-3e109df56fe0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDJ8fHxlbnwwfHx8fHw%3D",
+    "description": "Catatan aljabar linear, matriks, dan fisika matematika."
+  },
+  {
+    "id": "grup",
+    "title": "Teori Grup",
+    "tag": "Grup",
+    "posterUrl": "https://images.unsplash.com/photo-1642516303080-431f6681f864?q=80&w=1580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "description": "Catatan simetri, struktur grup, representasi, dan penerapannya dalam fisika."
+  }
 ]
