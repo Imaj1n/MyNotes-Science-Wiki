@@ -3,8 +3,8 @@ id: implementasi-shor-code
 vaultId: Error-Correction
 folderPath: Error-Correction
 title: Shor-Code
-tags: [Error-Correction, Quantum, Qubit]
-updatedAt: "2026-12-31T05:42:15.975Z"
+tags: [Error-Correction, Quantum-Information]
+updatedAt: "2026-12-31T05:44:33.767Z"
 ---
 
 # Deteksi dan Koreksi Kesalahan *Bit-Flip* ($X$) pada Kode 3-Qubit
