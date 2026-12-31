@@ -1,10 +1,10 @@
 ---
-id: error-correction
+id: implementasi-shor-code
 vaultId: Error-Correction
 folderPath: Error-Correction
 title: Shor-Code
 tags: [Error-Correction, Quantum, Qubit]
-updatedAt: "2026-12-30T13:57:53.639Z"
+updatedAt: "2026-12-31T05:42:15.975Z"
 ---
 
 # Deteksi dan Koreksi Kesalahan *Bit-Flip* ($X$) pada Kode 3-Qubit
@@ -292,7 +292,7 @@ $$
 Z_2(\alpha\vert +-+\rangle + \beta\vert -+-\rangle) = \alpha\vert +++\rangle + \beta\vert ---\rangle = \vert\psi_L\rangle
 $$
 
-hasil akhir dinyataakan dalam tabel sebagai berikut 
+hasil akhir dinyataakan dalam tabel sebagai berikut
 
 | Keadaan*Ancilla* (Sebelum $H$ Penutup) | Hasil Ukur*Ancilla* $(a_1, a_2)$ | Nilai Eigen$(X_1 X_2, X_2 X_3)$ |      Operator Error      | Qubit Rusak |     Operator Koreksi     |
 | :----------------------------------------: | :----------------------------------: | :-------------------------------: | :-----------------------: | :---------: | :-----------------------: |
