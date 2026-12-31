@@ -4,7 +4,7 @@ vaultId: Fisika-Statistik
 folderPath: Fisika-Statistik
 title: Pelemparan Koin
 tags: [Koin, Probabilitas, PDF]
-updatedAt: "2026-12-31T04:51:06.218Z"
+updatedAt: "2026-12-31T04:52:15.529Z"
 ---
 
 Dalam model fisika pelemparan koin secara vertikal ke atas (sudut elevasi lintasan $\pi/2$) dari ketinggian awal $h$ dengan kecepatan linear awal $v_0$, kecepatan sudut konstan $\omega$, dan orientasi sudut awal koin $\theta_0$, ketinggian koin terhadap tanah setiap saat $t$ dinyatakan oleh persamaan kinematika:
