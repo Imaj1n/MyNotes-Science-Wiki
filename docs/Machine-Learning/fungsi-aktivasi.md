@@ -4,7 +4,7 @@ vaultId: Machine-Learning
 folderPath: Machine-Learning
 title: Fungsi-Aktivasi
 tags: [Fungsi-Aktivasi]
-updatedAt: "2026-12-31T16:43:53.332Z"
+updatedAt: "2027-01-01T09:49:19.233Z"
 ---
 
 # Aproksimasi Universal
