@@ -4,7 +4,7 @@ vaultId: Error-Correction
 folderPath: Error-Correction
 title: surface-code
 tags: [surface-code]
-updatedAt: "2027-01-02T06:37:16.236Z"
+updatedAt: "2027-01-02T16:31:11.838Z"
 ---
 
 # Rotated Surface Code pada 9 Qubit
@@ -41,7 +41,7 @@ $$
 g_1 g_2 = (-1)^{\vert A \cap B\vert}\, g_2 g_1.
 $$
 
-Dengan demikian, syarat #2 untuk pasangan operator tipe $Z$ dan tipe $X$ ekivalen dengan: **$\vert A \cap B\vert$ genap**.
+Dengan demikian, syarat 2 untuk pasangan operator tipe $Z$ dan tipe $X$ ekivalen dengan: **$\vert A \cap B\vert$ genap**.
 
 ### 1.3 Makna $r = n - k$ dan Dimensi Ruang Kode
 
@@ -109,13 +109,106 @@ sehingga setiap $s_i$ hanya melibatkan qubit-qubit yang bertetangga di kisi ters
   - $\vert\{7,8\} \cap \{4,5,7,8\}\vert = \vert\{7,8\}\vert = 2$ (genap)
 - **Syarat 3 (independen):** Sekumpulan generator $\{g_1, g_2, \dots, g_r\}$ disebut **saling independen** jika **tidak ada satu pun generator yang merupakan "duplikat" atau hasil kali dari generator lainnya**.
   Secara aljabar, dengan pangkat $a_i \in \{0, 1\}$ (artinya $g_i$ tidak ikut dikalikan jika $a_i = 0$, dan ikut dikalikan jika $a_i = 1$), persamaan:
-
 $$
 g_1^{a_1} g_2^{a_2} \cdots g_r^{a_r} = \pm I
-$$
+$$ 
+dan semua solusi $a_1 = a_2 = ... = a_r = 0$ sehingga semua bentuk generator 
+diatas saling independen.
 
-**hanya** dipenuhi oleh solusi nol: $a_1 = a_2 = \dots = a_r = 0$.
-Makna praktisnya: setiap generator baru membawa **aturan baru** yang tidak bisa ditebak dari aturan sebelumnya, sehingga benar-benar memotong dimensi ruang kode menjadi setengahnya lagi.
+> [!calc] Rincian Perhitungan
+> Mari kita bangun dari kasus paling kecil ($r = 3$) sebelum memakai bentuk umum untuk $r$ generator.
+> ### 1. Kasus Paling Kecil ($r = 3$) dan Aturan Dasar
+>
+> Misalkan kita punya tiga operator Pauli $g_1, g_2, g_3$ yang sudah memenuhi dua aturan:
+>
+> * $g_i^2 = I$ untuk setiap $i \in \{1, 2, 3\}$,
+> * $g_i g_j = g_j g_i$ untuk setiap pasangan $i, j$.
+>
+> Keadaan kode $\vert\psi\rangle$ didefinisikan sebagai vektor tak-nol yang memenuhi tiga persamaan serentak:
+>
+> $$g_1\vert\psi\rangle = +\vert\psi\rangle, \qquad g_2\vert\psi\rangle = +\vert\psi\rangle, \qquad g_3\vert\psi\rangle = +\vert\psi\rangle.$$
+>
+> ---
+>
+> ### 2. Aksi Aljabar Ketika Satu Generator Bergantung pada Yang Lain
+>
+> Andaikan $g_3$ ternyata sama dengan hasil kali $g_1$ dan $g_2$:
+>
+> $$g_3 = g_1 g_2.$$
+>
+> Akibatnya, syarat ketiga sudah otomatis terpenuhi dari dua syarat pertama:
+>
+> $$g_3\vert\psi\rangle = (g_1 g_2)\vert\psi\rangle = g_1(g_2\vert\psi\rangle) = g_1\vert\psi\rangle = +\vert\psi\rangle.$$
+>
+> Sekarang kalikan kedua ruas $g_3 = g_1 g_2$ dengan $g_3$ dari kiri:
+>
+> $$g_3 g_3 = g_3 g_1 g_2.$$
+>
+> Gunakan $g_3^2 = I$ di ruas kiri, dan sifat komut $g_3 g_1 g_2 = g_1 g_2 g_3$ di ruas kanan:
+>
+> $$I = g_1 g_2 g_3.$$
+>
+> Jika hubungan awalnya bertanda negatif ($g_3 = -g_1 g_2$), perkalian dengan $g_3$ dari kiri menghasilkan:
+>
+> $$I = -g_1 g_2 g_3 \implies g_1 g_2 g_3 = -I.$$
+>
+> Pada keadaan kode $\vert\psi\rangle$, hasil $-I$ juga meruntuhkan ruang kode karena:
+>
+> $$(g_1 g_2 g_3)\vert\psi\rangle = -I\vert\psi\rangle \implies (+1)(+1)(+1)\vert\psi\rangle = -\vert\psi\rangle \implies \vert\psi\rangle = -\vert\psi\rangle \implies \vert\psi\rangle = 0.$$
+>
+> ---
+>
+> ### 3. Mengapa Pangkat Hanya $\{0, 1\}$ dan Mengapa $a_1$ Tidak Boleh Dikunci di $1$
+>
+> Untuk menuliskan apakah suatu generator $g_i$ ikut dikalikan atau tidak, kita perkenalkan pangkat $a_i \in \{0, 1\}$:
+>
+> * $g_i^0 = I$ (tidak ikut dikalikan),
+> * $g_i^1 = g_i$ (ikut dikalikan satu kali).
+>
+> Pangkat yang lebih tinggi tidak diperlukan karena sifat $g_i^2 = I$ membuat setiap kemunculan ganda hilang kembali ke $I$ ($g_i^2 = g_i^0$, $g_i^3 = g_i^2 g_i = g_i^1$, dan seterusnya).
+>
+> Sekarang perhatikan apa yang terjadi jika kita **mengunci $a_1 = 1$**, yaitu hanya menguji:
+>
+> $$g_1^1 g_2^{a_2} g_3^{a_3} = \pm I.$$
+>
+> Uji pada tiga operator Pauli berikut:
+>
+> $$g_1 = Z_1, \qquad g_2 = Z_2, \qquad g_3 = Z_2.$$
+>
+> Jelas $g_2$ dan $g_3$ sama persis. Cek seluruh empat kemungkinan $(a_2, a_3)$ pada bentuk terkunci:
+>
+> * $(a_2, a_3) = (0, 0) \implies Z_1 \cdot I \cdot I = Z_1 \neq \pm I$,
+> * $(a_2, a_3) = (1, 0) \implies Z_1 \cdot Z_2 \cdot I = Z_1 Z_2 \neq \pm I$,
+> * $(a_2, a_3) = (0, 1) \implies Z_1 \cdot I \cdot Z_2 = Z_1 Z_2 \neq \pm I$,
+> * $(a_2, a_3) = (1, 1) \implies Z_1 \cdot Z_2 \cdot Z_2 = Z_1 Z_2^2 = Z_1 \neq \pm I$.
+>
+> Keempatnya gagal mendeteksi bahwa $g_2 = g_3$, karena operator $Z_1$ dari $g_1^1$ tidak pernah bisa dihilangkan oleh perkalian $Z_2$.
+>
+> ---
+>
+> ### 4. Membuka Semua Pangkat, Arah Sebaliknya, dan Perluasan ke $r$ Generator
+>
+> Sekarang biarkan ketiga pangkat $a_1, a_2, a_3 \in \{0, 1\}$ bebas:
+>
+> $$g_1^{a_1} g_2^{a_2} g_3^{a_3} = \pm I.$$
+>
+> Pada contoh $g_1 = Z_1, g_2 = Z_2, g_3 = Z_2$, kombinasi $(a_1, a_2, a_3) = (0, 1, 1)$ langsung tertangkap:
+>
+> $$g_1^0 g_2^1 g_3^1 = I \cdot Z_2 \cdot Z_2 = Z_2^2 = I.$$
+>
+> Arah sebaliknya juga selalu berlaku: setiap kali muncul solusi selain $(0, 0, 0)$, pasti ada minimal satu pangkat bernilai $1$ (misalkan $a_k = 1$). Dengan menarik $g_k$ menggunakan sifat komut lalu mengalikan kedua ruas dengan $g_k$ (karena $g_k^2 = I$):
+>
+> * dari $(0, 1, 1)$: $g_2 g_3 = I \implies g_2^2 g_3 = g_2 \implies g_3 = g_2$,
+> * dari $(1, 1, 1)$: $g_1 g_2 g_3 = \pm I \implies g_1 g_2 g_3^2 = \pm g_3 \implies g_3 = \pm g_1 g_2$.
+>
+> Pola yang sama pada $r$ buah generator $\{g_1, g_2, \dots, g_r\}$ kemudian ditulis sebagai satu syarat uji:
+>
+> $$g_1^{a_1} g_2^{a_2} \cdots g_r^{a_r} = \pm I, \qquad a_i \in \{0, 1\}.$$
+>
+> * $g_1, \dots, g_r$: seluruh generator stabilizer yang sedang diuji serentak.
+> * $a_i \in \{0, 1\}$: menentukan apakah $g_i$ tidak ikut ($0$) atau ikut dikalikan ($1$).
+> * $\pm I$: kedua hasil terlarang ($+I$ menandakan ada generator yang duplikat dari yang lain; $-I$ menandakan duplikat bertanda negatif sekaligus memaksa $\vert\psi\rangle = 0$).
+> * **Saling independen** berarti satu-satunya solusi persamaan di atas adalah $a_1 = a_2 = \dots = a_r = 0$.
 
 **Perbedaan terukur dari kedua pilihan:**
 
