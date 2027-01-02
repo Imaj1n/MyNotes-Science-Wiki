@@ -4,7 +4,7 @@ vaultId: Quantum-Algorithm
 folderPath: Quantum-Algorithm
 title: Algoritma-Shor-01
 tags: [catatan]
-updatedAt: "2027-01-02T16:24:46.299Z"
+updatedAt: "2027-01-02T16:30:30.849Z"
 ---
 
 # Algoritma Shor
@@ -400,15 +400,16 @@ $$
 
 Namun saat pengukuran register 1, kita mengatur sistem sedemikian rupa sehingga memberikan kemungkinan yang pasti untuk mendapatkan pecahan $\frac{\theta}{r}$ dari nilai $\frac{l_k}{2^n}$ di sekitar puncak-puncak utama tersebut.
 
-#### Lemma 1
-
-Bilangan bulat $l$ hasil pengukuran yang berada paling dekat dengan titik puncak $l_k$ memiliki hubungan:
-
-$$
-\vert{}l - l_k\vert{} \le \frac{1}{2}
-$$
-
-*(Wilayah* $\vert{}l - l_k\vert{} \le \frac{1}{2}$ *berada tepat di daerah puncak utama di sekitar* $l_k$*.)*
+> [!note] Catatan
+> #### Lemma 1
+>
+> Bilangan bulat $l$ hasil pengukuran yang berada paling dekat dengan titik puncak $l_k$ memiliki hubungan:
+>
+> $$
+> \vert{}l - l_k\vert{} \le \frac{1}{2}
+> $$
+>
+> *(Wilayah* $\vert{}l - l_k\vert{} \le \frac{1}{2}$ *berada tepat di daerah puncak utama di sekitar* $l_k$*.)*
 
 ![image](docs/assets/Quantum-Algorithm/shor-01-b.png)
 
@@ -476,8 +477,9 @@ Kemudian untuk masalah penentuan ukuran register 1: diperlukan percobaan beberap
 
 *(Dari persamaan probabilitas* $P = \frac{1}{K G'} \frac{\sin^2(\pi G' \theta)}{\sin^2(\pi \theta)}$*, diperoleh nilai* $\frac{l_k}{2^n}$ *sebagai pendekatan dari* $\frac{\theta}{r}$*.)*
 
-### Continued Fractions
 
+```glossary
+# Continued Fractions | pecahan berlanjut
 berikut adalah bentuk umum dari continued fraction
 
 $$
@@ -487,29 +489,37 @@ $$
 Pecahan $x$ dapat dinyatakan dalam barisan konvergen $\frac{P_k}{Q_k}$:
 
 * Untuk $k = 0$:
+  
 
   $$
   \frac{P_0}{Q_0} = \frac{a_0}{1} = [a_0] \implies \begin{cases} P_0 = a_0 \\ Q_0 = 1 \end{cases}
   $$
+
 * Untuk $k = 1$:
+  
 
   $$
   \frac{P_1}{Q_1} = a_0 + \frac{1}{a_1} = [a_0, a_1] = \frac{a_1 a_0 + 1}{a_1} \implies \begin{cases} P_1 = a_1 a_0 + 1 \\ Q_1 = a_1 \end{cases}
   $$
+
 * Untuk $k = 2$:
+  
 
   $$
   \begin{aligned} \frac{P_2}{Q_2} &= a_0 + \cfrac{1}{a_1 + \frac{1}{a_2}} = [a_0, a_1, a_2] \\ &= \frac{a_0\!\left(a_1 + \frac{1}{a_2}\right) + 1}{a_1 + \frac{1}{a_2}} = \frac{a_0(a_2 a_1 + 1) + a_2}{a_2 a_1 + 1} \\ &= \frac{a_2(a_0 a_1 + 1) + a_0}{a_2 a_1 + 1} = \frac{a_2 P_1 + P_0}{a_2 Q_1 + Q_0} \implies \begin{cases} P_2 = a_2 P_1 + P_0 \\ Q_2 = a_2 Q_1 + Q_0 \end{cases} \end{aligned}
   $$
 
-### Continued Fractions
+### Continued Fractions 
 
 * Untuk $k = 3$:
+  
 
   $$
   \begin{aligned} \frac{P_3}{Q_3} &= a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2 + \frac{1}{a_3}}} = \frac{a_0\!\left(a_1 + \frac{a_3}{a_2 a_3 + 1}\right) + 1}{a_1 + \frac{a_3}{a_3 a_2 + 1}} \\ &= \frac{a_0\big(a_1(a_2 a_3 + 1) + a_3\big) + (a_2 a_3 + 1)}{a_1(a_3 a_2 + 1) + a_3} \\ &= \frac{(a_2 a_3 + 1)(a_0 a_1 + 1) + a_0 a_3}{a_3(a_2 a_1 + 1) + a_1} \\ &= \frac{a_3\big(a_2(a_0 a_1 + 1) + a_0\big) + (a_0 a_1 + 1)}{a_3(a_2 a_1 + 1) + a_1} \\ &= \frac{a_3 P_2 + P_1}{a_3 Q_2 + Q_1} \end{aligned}
   $$
+
 * Bentuk umum untuk $n \ge 2$:
+  
 
   $$
   \frac{P_n}{Q_n} = \frac{a_n P_{n-1} + P_{n-2}}{a_n Q_{n-1} + Q_{n-2}}
@@ -524,3 +534,4 @@ $$
 $$
 Q_n = a_n Q_{n-1} + Q_{n-2}
 $$
+```
